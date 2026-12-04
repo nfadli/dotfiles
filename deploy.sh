@@ -8,6 +8,7 @@ TARGETS=(
   "gitconfig"
   "kitty"
   "hypr"
+  "nvim"
 )
 
 if [ "$1" = "reset" ]; then
