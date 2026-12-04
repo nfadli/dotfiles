@@ -6,9 +6,8 @@ CFG="$HOME/.config"
 TARGETS=(
   "fish"
   "gitconfig"
-  "kitty"
-  "hypr"
   "nvim"
+  "cosmic"
 )
 
 if [ "$1" = "reset" ]; then
