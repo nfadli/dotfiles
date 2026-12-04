@@ -1,0 +1,36 @@
+#!/bin/sh
+
+MODE="$1"
+
+if [ "$MODE" = "dark" ]; then
+  GTK_THEME="Adwaita-dark"
+  COLOR_SCHEME="prefer-dark"
+  PREFER_DARK="1"
+elif [ "$MODE" = "white" ] || [ "$MODE" = "light" ]; then
+  GTK_THEME="Adwaita"
+  COLOR_SCHEME="prefer-light"
+  PREFER_DARK="0"
+else
+  echo "Specify : $0 [dark|white|light]"
+  exit 1
+fi
+
+mkdir -p "$HOME/.config/gtk-3.0"
+mkdir -p "$HOME/.config/gtk-4.0"
+
+cat <<EOF >"$HOME/.config/gtk-3.0/settings.ini"
+[Settings]
+gtk-theme-name=$GTK_THEME
+gtk-application-prefer-dark-theme=$PREFER_DARK
+EOF
+
+cat <<EOF >"$HOME/.config/gtk-4.0/settings.ini"
+[Settings]
+gtk-theme-name=$GTK_THEME
+gtk-application-prefer-dark-theme=$PREFER_DARK
+EOF
+
+gsettings set org.gnome.desktop.interface gtk-theme "$GTK_THEME"
+gsettings set org.gnome.desktop.interface color-scheme "$COLOR_SCHEME"
+
+echo "Changed with : $MODE ($GTK_THEME)"
