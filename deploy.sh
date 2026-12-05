@@ -7,7 +7,6 @@ TARGETS=(
   "fish"
   "gitconfig"
   "nvim"
-  "cosmic"
 )
 
 if [ "$1" = "reset" ]; then
