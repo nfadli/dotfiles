@@ -1,3 +1,4 @@
+vim.env.CC = "clang"
 -- Base configuration
 require("config.options")
 require("config.keymaps")

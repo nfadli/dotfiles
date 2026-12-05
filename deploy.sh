@@ -6,8 +6,10 @@ CFG="$HOME/.config"
 TARGETS=(
   "fish"
   "gitconfig"
+  "tmux.conf"
   "nvim"
   "alacritty"
+  "hypr"
 )
 
 if [ "$1" = "reset" ]; then
