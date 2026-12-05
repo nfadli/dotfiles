@@ -1,0 +1,19 @@
+[font]
+size = 12.0
+
+[font.normal]
+family = "Iosevka Term"
+style = "Regular"
+
+[font.bold]
+family = "Iosevka Term"
+style = "Bold"
+
+[font.italic]
+family = "Iosevka Term"
+style = "Italic"
+
+[font.bold_italic]
+family = "Iosevka Term"
+style = "Bold Italic"
+#https://github.com/be5invis/Iosevka/releases/download/v34.9.2/PkgTTC-SGr-IosevkaTerm-34.9.2.zip
