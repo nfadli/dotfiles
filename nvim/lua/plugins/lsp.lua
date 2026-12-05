@@ -2,7 +2,9 @@ vim.pack.add({
 	"https://github.com/j-hui/fidget.nvim",
 	{ src = "https://github.com/neovim/nvim-lspconfig" },
 })
+
 require("fidget").setup({})
+
 local servers = {
 	lua_ls = {
 		settings = {
