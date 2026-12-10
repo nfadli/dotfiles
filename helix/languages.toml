@@ -1,0 +1,95 @@
+# Web dev
+# pnpm add -g @vtsls/language-server vscode-langservers-extracted @tailwindcss/language-server @olrtg/emmet-language-server @biomejs/biome
+
+[language-server.vtsls]
+command = "vtsls"
+args = ["--stdio"]
+
+[language-server.emmet-ls]
+command = "emmet-language-server"
+args = ["--stdio"]
+
+[language-server.biome]
+command = "biome"
+args = ["lsp-proxy"]
+
+[[language]]
+name = "javascript"
+language-servers = [
+  { name = "vtsls", except-features = ["format"] },
+  "tailwindcss-ls",
+  "emmet-ls",
+  "biome",
+]
+auto-format = true
+
+[[language]]
+name = "typescript"
+language-servers = [
+  { name = "vtsls", except-features = ["format"] },
+  "tailwindcss-ls",
+  "emmet-ls",
+  "biome",
+]
+auto-format = true
+
+[[language]]
+name = "jsx"
+language-servers = [
+  { name = "vtsls", except-features = ["format"] },
+  "tailwindcss-ls",
+  "emmet-ls",
+  "biome",
+]
+auto-format = true
+
+[[language]]
+name = "tsx"
+language-servers = [
+  { name = "vtsls", except-features = ["format"] },
+  "tailwindcss-ls",
+  "emmet-ls",
+  "biome",
+]
+auto-format = true
+
+[[language]]
+name = "html"
+language-servers = [
+  { name = "vscode-html-language-server", except-features = ["format"] },
+  "tailwindcss-ls",
+  "emmet-ls",
+  "biome",
+]
+auto-format = true
+
+[[language]]
+name = "css"
+language-servers = [
+  { name = "vscode-css-language-server", except-features = ["format"] },
+  "tailwindcss-ls",
+  "emmet-ls",
+  "biome",
+]
+auto-format = true
+
+[[language]]
+name = "scss"
+language-servers = ["vscode-css-language-server", "tailwindcss-ls", "emmet-ls"]
+auto-format = true
+
+[[language]]
+name = "json"
+language-servers = [
+  { name = "vscode-json-language-server", except-features = ["format"] },
+  "biome",
+]
+auto-format = true
+
+[[language]]
+name = "jsonc"
+language-servers = [
+  { name = "vscode-json-language-server", except-features = ["format"] },
+  "biome",
+]
+auto-format = true
