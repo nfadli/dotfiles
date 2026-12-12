@@ -203,9 +203,17 @@ vim.lsp.config("lua_ls", {
 	},
 })
 
+-- pnpm add -g @vtsls/language-server vscode-langservers-extracted @tailwindcss/language-server @olrtg/emmet-language-server @biomejs/biome
 vim.lsp.enable({
 	"lua_ls",
 	"clangd",
+	"vtsls",
+	"html",
+	"cssls",
+	"jsonls",
+	"tailwindcss",
+	"emmet_language_server",
+	"biome",
 })
 
 vim.api.nvim_create_autocmd("LspAttach", {
@@ -226,17 +234,8 @@ vim.pack.add({
 require("conform").setup({
 	formatters_by_ft = {
 		lua = { "stylua" },
-		javascript = { "oxfmt" },
-		javascriptreact = { "oxfmt" },
-		typescript = { "oxfmt" },
-		typescriptreact = { "oxfmt" },
-		json = { "oxfmt" },
-		jsonc = { "oxfmt" },
-		html = { "oxfmt" },
-		css = { "oxfmt" },
-		scss = { "oxfmt" },
-		markdown = { "oxfmt" },
-		yaml = { "oxfmt" },
+		sh = { "shfmt" },
+		bash = { "shfmt" },
 	},
 	format_on_save = {
 		timeout_ms = 500,
