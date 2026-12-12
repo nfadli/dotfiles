@@ -1,5 +1,6 @@
 -- bind
 vim.g.mapleader = " "
+vim.keymap.set("n", "Q", "Q*q=", { desc = "Normal Mode" })
 vim.keymap.set("i", "jk", "<Esc>", { desc = "Normal Mode" })
 vim.keymap.set("n", "<leader>w", ":w<cr>", { desc = "Save file" })
 vim.keymap.set("n", "<leader>q", ":q<cr>", { desc = "Quit" })
