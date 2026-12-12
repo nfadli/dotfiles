@@ -1,0 +1,28 @@
+#!/usr/bin/env bash
+
+# Choose your installed dark GTK theme ("Adwaita-dark" or "adw-gtk3-dark")
+THEME="Adwaita-dark"
+
+# 1. Set GTK4 & XDG Desktop Portal color scheme
+if command -v gsettings >/dev/null 2>&1; then
+    gsettings set org.gnome.desktop.interface color-scheme 'prefer-dark'
+    gsettings set org.gnome.desktop.interface gtk-theme "$THEME"
+fi
+
+# 2. Write GTK3 settings.ini (for apps that ignore gsettings)
+mkdir -p ~/.config/gtk-3.0
+cat <<EOF > ~/.config/gtk-3.0/settings.ini
+[Settings]
+gtk-theme-name=$THEME
+gtk-application-prefer-dark-theme=1
+EOF
+
+# 3. Write GTK4 settings.ini
+mkdir -p ~/.config/gtk-4.0
+cat <<EOF > ~/.config/gtk-4.0/settings.ini
+[Settings]
+gtk-theme-name=$THEME
+gtk-application-prefer-dark-theme=1
+EOF
+
+echo "Dark theme ($THEME) applied."
