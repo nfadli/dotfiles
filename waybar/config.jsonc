@@ -1,0 +1,115 @@
+// -*- mode: jsonc -*-
+// macOS-style Waybar for niri (Fedora).
+// Fonts used: Noto Sans (text) + Font Awesome 7 Free/Brands (icons).
+// Start it from niri: spawn-at-startup "waybar"
+{
+    "layer": "top",
+    "position": "top",
+    "height": 26,
+    "spacing": 0,
+
+    // macOS menu bar: settings icon, workspaces, active app title on the left.
+    "modules-left": [
+        "custom/settings",
+        "niri/workspaces",
+        "niri/window"
+    ],
+    "modules-center": [],
+    // macOS status area: extras, then clock on the far right.
+    "modules-right": [
+        "network",
+        "pulseaudio",
+        "clock"
+    ],
+
+    "custom/settings": {
+        "format": "\uf013",
+        "tooltip": false,
+        "on-click": "fuzzel"
+    },
+
+    "niri/workspaces": {
+        "format": "{icon}",
+        "format-icons": {
+            "active": "●",
+            "urgent": "◉",
+            "default": "○"
+        }
+    },
+
+    "niri/window": {
+        "format": "{title}",
+        "max-length": 60
+    },
+
+    "tray": {
+        "spacing": 8,
+        "icon-size": 16
+    },
+
+    "bluetooth": {
+        "format": "",
+        "format-disabled": "",
+        "format-off": "",
+        "format-no-controller": "",
+        "format-connected": "\uf293 {num_connections}",
+        "tooltip-format": "{controller_alias}\t{controller_address}",
+        "tooltip-format-connected": "{controller_alias}\t{controller_address}\n\n{device_enumerate}",
+        "tooltip-format-enumerate-connected": "{device_alias}\t{device_address}",
+        "on-click": "blueman-manager"
+    },
+
+    "network": {
+        "format-wifi": "\uf1eb {signalStrength}%",
+        "format-ethernet": "\uf6ff {ifname}",
+        "format-linked": "\uf6ff {ifname}",
+        "format-disconnected": "\uf071 {essid}",
+        "tooltip-format-wifi": "{essid} ({signalStrength}%)\n{ipaddr}/{cidr}",
+        "tooltip-format-ethernet": "{ifname}\n{ipaddr}/{cidr}",
+        "tooltip-format-disconnected": "Disconnected",
+        "on-click": "nm-connection-editor"
+    },
+
+    "pulseaudio": {
+        "format": "{icon} {volume}%",
+        "format-muted": "\uf026 {volume}%",
+        "format-icons": {
+            "default": ["\uf026", "\uf027", "\uf028"]
+        },
+        "scroll-step": 5,
+        "on-click": "pavucontrol",
+        "tooltip-format": "{desc}"
+    },
+
+    "battery": {
+        "states": {
+            "warning": 25,
+            "critical": 10
+        },
+        "format": "{icon} {capacity}%",
+        "format-charging": "\uf0e7 {capacity}%",
+        "format-plugged": "\uf1e6 {capacity}%",
+        "format-full": "\uf240 {capacity}%",
+        "format-icons": ["\uf244", "\uf243", "\uf242", "\uf241", "\uf240"],
+        "tooltip-format": "{timeTo}\n{capacity}%"
+    },
+
+    "clock": {
+        "format": "{:%a %d %b  %H:%M}",
+        "format-alt": "{:%a %d %b  %H:%M:%S}",
+        "tooltip-format": "<tt>{calendar}</tt>",
+        "calendar": {
+            "mode": "month",
+            "mode-mon-col": 3,
+            "weeks-pos": "right",
+            "on-scroll": 1,
+            "format": {
+                "months": "<span color='#ffb340'><b>{}</b></span>",
+                "days": "<span color='#f5f5f7'>{}</span>",
+                "weeks": "<span color='#0a84ff'><b>W{}</b></span>",
+                "weekdays": "<span color='#8e8e93'><b>{}</b></span>",
+                "today": "<span color='#0a84ff'><b><u>{}</u></b></span>"
+            }
+        }
+    }
+}
