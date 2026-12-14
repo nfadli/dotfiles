@@ -1,0 +1,53 @@
+<?xml version="1.0"?>
+<labwc_config>
+  <desktops number="4" />
+  <keyboard>
+    <default />
+    <repeatDelay>300</repeatDelay>
+    <repeatRate>35</repeatRate>
+    <keybind key="W-S-r">
+      <action name="Reconfigure" />
+    </keybind>
+    <keybind key="W-t">
+      <action name="Execute" command="ghostty" />
+    </keybind>
+    <keybind key="W-space">
+      <action name="Execute" command="fuzzel" />
+    </keybind>
+    <keybind key="W-m">
+      <action name="ToggleMaximize" />
+    </keybind>
+    <keybind key="W-j">
+      <action name="NextWindow" />
+    </keybind>
+    <keybind key="W-k">
+      <action name="PreviousWindow" />
+    </keybind>
+    <keybind key="W-q">
+      <action name="Close" />
+    </keybind>
+    <keybind key="W-S-q">
+      <action name="Exit" />
+    </keybind>
+    <keybind key="W-u">
+      <action name="GoToDesktop" to="right" wrap="no" />
+    </keybind>
+    <keybind key="W-i">
+      <action name="GoToDesktop" to="left" wrap="no" />
+    </keybind>
+    <keybind key="Print">
+      <action name="Execute">
+        <command>sh -c 'GEOM=$(slurp) &amp;&amp; grim -g "$GEOM" - | wl-copy -t image/png'</command>
+      </action>
+    </keybind>
+    <keybind key="W-1"><action name="GoToDesktop" to="1" /></keybind>
+    <keybind key="W-2"><action name="GoToDesktop" to="2" /></keybind>
+    <keybind key="W-3"><action name="GoToDesktop" to="3" /></keybind>
+    <keybind key="W-4"><action name="GoToDesktop" to="4" /></keybind>
+    <keybind key="W-S-1"><action name="SendToDesktop" to="1" /></keybind>
+    <keybind key="W-S-2"><action name="SendToDesktop" to="2" /></keybind>
+    <keybind key="W-S-3"><action name="SendToDesktop" to="3" /></keybind>
+    <keybind key="W-S-4"><action name="SendToDesktop" to="4" /></keybind>
+  </keyboard>
+
+</labwc_config>

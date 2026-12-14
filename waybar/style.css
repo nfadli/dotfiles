@@ -86,17 +86,36 @@ tooltip label {
     color: @crit;
 }
 
-/* --- Focused app title --- */
+/* --- Focused app title (wlr/taskbar, active-only) --- */
 
-#window {
-    padding: 0 8px;
+#taskbar {
+    padding: 0;
     margin: 2px 0;
+    background: transparent;
+}
+
+#taskbar button {
+    padding: 0 8px;
+    margin: 0;
+    border: none;
+    border-radius: 6px;
+    background: transparent;
+    box-shadow: none;
     color: @bar-fg;
     font-weight: 600;
 }
 
-#window.empty {
+#taskbar button.active {
+    color: @bar-fg;
+}
+
+#taskbar.empty {
     color: @muted;
+}
+
+#taskbar:hover,
+#taskbar button:hover {
+    background-color: @hover;
 }
 
 /* --- Status area --- */

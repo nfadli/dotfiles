@@ -1,7 +1,9 @@
 // -*- mode: jsonc -*-
-// macOS-style Waybar for niri (Fedora).
+// macOS-style Waybar for labwc (Fedora).
 // Fonts used: Noto Sans (text) + Font Awesome 7 Free/Brands (icons).
-// Start it from niri: spawn-at-startup "waybar"
+// Start it from labwc: put "waybar &" in ~/.config/labwc/autostart
+// Needs Waybar >= 0.14 built with -Dexperimental=true for ext/workspaces
+// and labwc >= 0.8.3 (ext-workspace-v1 support).
 {
     "layer": "top",
     "position": "top",
@@ -11,8 +13,8 @@
     // macOS menu bar: settings icon, workspaces, active app title on the left.
     "modules-left": [
         "custom/settings",
-        "niri/workspaces",
-        "niri/window"
+        "ext/workspaces",
+        "wlr/taskbar"
     ],
     "modules-center": [],
     // macOS status area: extras, then clock on the far right.
@@ -28,18 +30,26 @@
         "on-click": "fuzzel"
     },
 
-    "niri/workspaces": {
+    "ext/workspaces": {
         "format": "{icon}",
         "format-icons": {
             "active": "●",
             "urgent": "◉",
             "default": "○"
-        }
+        },
+        "sort-by-name": true,
+        "ignore-hidden": false,
+        "on-click": "activate"
     },
 
-    "niri/window": {
-        "format": "{title}",
-        "max-length": 60
+    // labwc has no focused-window module. Show only the active task instead.
+    "wlr/taskbar": {
+        "format": "{title:.60}",
+        "tooltip-format": "{title}",
+        "tooltip": false,
+        "active-only": true,
+        "on-click": "activate",
+        "on-click-middle": "close"
     },
 
     "tray": {
