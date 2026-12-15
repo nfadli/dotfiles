@@ -1,3 +1,0 @@
-waybar >/dev/null 2>&1 &
-kill -a pipewire; pipewire >/dev/null 2>&1 &
-kill -a wireplumber; wireplumber>/dev/null 2>&1 &
