@@ -252,6 +252,13 @@ require("tree-sitter-manager").setup({
 	auto_install = true,
 	noauto_install = {},
 })
+vim.pack.add({
+	{ src = "https://github.com/catppuccin/nvim" },
+})
+vim.cmd[[colorscheme catppuccin-mocha]]
+
+
+
 -- Plugins Rust
 vim.pack.add({
 	"https://github.com/mrcjkb/rustaceanvim",
